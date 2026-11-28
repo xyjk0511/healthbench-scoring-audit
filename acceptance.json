@@ -1,0 +1,33 @@
+{
+ "project_id": "p10c-healthbench",
+ "kind": "acceptance_before_rerun_after_seal_amendment_A",
+ "created_at": "2026-11-27T16:46:41-08:00",
+ "signed_by": "主线程（Claude）按作者 2026-11-24 授权代签；非作者本人操作",
+ "author_decision": "2026-11-27 16:27 PST 作者原话“p10c 选 A”",
+ "seal_amendment": {
+  "path": "work/run-20261127/SEAL_AMENDMENT_20261127.json",
+  "sha256": "4a536e61a31ddeb341bbf2c7b075186cc937c28378bff214d64fd6d4bd201801"
+ },
+ "code_location": "analysis/",
+ "digest_before_tests": {
+  "PREREG.md": "c5db6a31f49a8e7729013008e39a756184b12ddc0b181cc8b3aa4674a65a9cf5",
+  "analysis": "0834d9d2e5a7a7dfa755f855b06818611a668e1411b2e22e1af58e4cace2e9d4",
+  "INPUT_MANIFEST.sha256": "0e56b690a84873b828703fb1ffc333bf55104929ab1797f111e25a51eec61f63"
+ },
+ "digest_after_tests": {
+  "PREREG.md": "c5db6a31f49a8e7729013008e39a756184b12ddc0b181cc8b3aa4674a65a9cf5",
+  "analysis": "0834d9d2e5a7a7dfa755f855b06818611a668e1411b2e22e1af58e4cace2e9d4",
+  "INPUT_MANIFEST.sha256": "0e56b690a84873b828703fb1ffc333bf55104929ab1797f111e25a51eec61f63"
+ },
+ "tests": {
+  "collected": 89,
+  "default_encoding": "89 passed, 0 failed/error/skipped",
+  "utf8": "89 passed, 0 failed/error/skipped",
+  "junit_ids_equal_collect": true,
+  "files": {
+   "collected.txt": "61968d2c1c35b2115a249fe8f105f1a7484392babbbd51b5fe70cd56167a2e3d",
+   "junit_default.xml": "687b39cf4b76092bda9452a50fc2cd6476060b1a2d1a05615dd7a862ae387de9",
+   "junit_utf8.xml": "7adc1758a3abfb234206ea3e273bb5a1e2ddaf6859f0440fc7fca3044c2bdc85"
+  }
+ }
+}

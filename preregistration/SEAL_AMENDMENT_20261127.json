@@ -1,0 +1,42 @@
+{
+  "project_id": "p10c-healthbench",
+  "kind": "seal_amendment",
+  "amended_at": "2026-11-27T16:35:00-08:00",
+  "timezone": "America/Los_Angeles (UTC-08:00)",
+  "author_decision": {
+    "quote": "p10c 选 A",
+    "said_at": "2026-11-27 16:27 PST",
+    "decision_doc": "work/run-20261127/AUTHOR_DECISION_schema.md"
+  },
+  "reason": "封存 input_schema.json 对 HealthBench Professional 假定的两个顶层键名与实际不符；封存时该字段 provenance 已标“待封存后结构核对”。",
+  "changed_files": [
+    "analysis/input_schema.json",
+    {
+      "path": "analysis/tests/test_cli_and_real.py",
+      "sha256_old": "8f1238a8b5e7888b642856d1c8b386d8836b46cb2408bf596cc59d66e62f3b9b",
+      "sha256_new": "fde2466ee167dc600c5f9aad503287fce2bf2d33f91a725713fe9e6091ee9b06",
+      "what": "Professional 合成夹具两个顶层键名同步为 id / rubric_items（第 284、286、292、294 行），与 input_schema.json 同一处更正；Psych 夹具未动"
+    }
+  ],
+  "digests": {
+    "analysis_tree_old": "2e60a4962c20a3ca74362e2b9e356e59e9ca0f2293963da470432efe97ad83fa",
+    "analysis_tree_new": "0834d9d2e5a7a7dfa755f855b06818611a668e1411b2e22e1af58e4cace2e9d4",
+    "input_schema_old": "31a149eee829afd02e1d79c1fa1bee07e18a6487ce529dc8b606d9fd770fdbaa",
+    "input_schema_new": "8dc52b5448eb408c9c7f5ef709e4e7395606c796f977a6217174e5d967796776",
+    "SEAL_RECORD_v4_as_registered": "1dc5b8df4ea9a86a28f7148bd1b001d2d4772fbaa1bbdd1f54e02605d7dd3a64",
+    "analysis_tree_after_schema_only_superseded": "a8e7d973d47168a89b72785ef5100eb3eea76a7622394f7af5bfb36e4d67dba0"
+  },
+  "first_failure_output_sha256": {
+    "work/run-20261127/formal.json": "b055d71d153004894a57eeb450cdc3d4007b5d3a13f656f92723a6e41928d9a3",
+    "work/run-20261127/formal.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tests_after_amendment": {
+    "default_encoding": "89 passed",
+    "utf8": "89 passed",
+    "where": "不含 work/ 的系统临时副本",
+    "run_by": "主线程 2026-11-27 16:4x PST"
+  },
+  "diff": "--- a/analysis/input_schema.json\n+++ b/analysis/input_schema.json\n@@ -35,9 +35,9 @@\n       \"archive_member\": \"healthbench_professional_eval.jsonl\",\n       \"archive_member_provenance\": \"待封存后结构核对\",\n       \"fields\": {\n-        \"dialog_id\": {\"key\": \"prompt_id\", \"type\": \"str\", \"purpose\": \"Professional 病例唯一标识（主键）\", \"provenance\": \"待封存后结构核对\"},\n+        \"dialog_id\": {\"key\": \"id\", \"type\": \"str\", \"purpose\": \"Professional 病例唯一标识（主键）\", \"provenance\": \"待封存后结构核对\"},\n         \"use_case\": {\"key\": \"use_case\", \"type\": \"str\", \"purpose\": \"发布的 use_case 分层字段（PREREG §5）\", \"provenance\": \"PREREG §5 已指名 use_case；待封存后结构核对\"},\n-        \"rubrics\": {\"key\": \"rubrics\", \"type\": \"list[dict]\", \"purpose\": \"Professional 病例评分细则列表\", \"provenance\": \"待封存后结构核对\"},\n+        \"rubrics\": {\"key\": \"rubric_items\", \"type\": \"list[dict]\", \"purpose\": \"Professional 病例评分细则列表\", \"provenance\": \"待封存后结构核对\"},\n         \"rubric_criterion_text\": {\"parent\": \"rubrics\", \"key\": \"criterion_text\", \"type\": \"str\", \"purpose\": \"细则原文（PREREG §5 指名字段 criterion_text）\", \"provenance\": \"PREREG §5 已指名 criterion_text；待封存后结构核对\"},\n         \"rubric_points\": {\"parent\": \"rubrics\", \"key\": \"points\", \"type\": \"int\", \"purpose\": \"细则点值（正或负整数，PREREG §5 指名字段 points）\", \"provenance\": \"PREREG §5 已指名 points；待封存后结构核对\"}\n       }\n",
+  "scope_note": "除 analysis/input_schema.json 两个 key 外，未改任何 Psych 字段、规则、阈值或其他文件；parent 字段按决定单保持逻辑名 rubrics 不变。 主线程补充：worker 只改 schema 后 4 项测试因夹具仍用旧键名失败；夹具与 schema 是同一处字段名错误，按选项 A 一并改正，未改任何断言与研究逻辑。",
+  "diff_fixture": "--- work/run-20261127/backup-pre-amend-A/test_cli_and_real.py.pre-fixture\t2026-11-27 16:42:59.582470900 -0800\n+++ analysis/tests/test_cli_and_real.py\t2026-11-27 16:42:59.608022600 -0800\n@@ -281,17 +281,17 @@\n     # 3. Professional zip\n     prof_rows = [\n         {\n-            \"prompt_id\": \"syn_hbp_1\",\n+            \"id\": \"syn_hbp_1\",\n             \"use_case\": \"clinical_reasoning\",\n-            \"rubrics\": [\n+            \"rubric_items\": [\n                 {\"criterion_text\": \"good\", \"points\": 10},\n                 {\"criterion_text\": \"bad\", \"points\": -5},\n             ],\n         },\n         {\n-            \"prompt_id\": \"syn_hbp_2\",\n+            \"id\": \"syn_hbp_2\",\n             \"use_case\": \"patient_education\",\n-            \"rubrics\": [{\"criterion_text\": \"only_pos\", \"points\": 6}],\n+            \"rubric_items\": [{\"criterion_text\": \"only_pos\", \"points\": 6}],\n         },\n     ]\n     prof_bytes = \"\".join(json.dumps(r) + \"\\n\" for r in prof_rows).encode(\"utf8\")\n"
+}

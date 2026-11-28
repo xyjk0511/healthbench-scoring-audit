@@ -1,0 +1,52 @@
+{
+  "any_judge_hit": {
+    "name": "any_judge_hit",
+    "desc": "三取二 -> 任一位命中即命中",
+    "patch_hits": 1,
+    "target_test": "test_7_1_merge.py::test_majority_requires_two",
+    "returncode": 1,
+    "detected": true,
+    "fail_assert": "E       assert (True, False, False) == (False, False, False)",
+    "tail": "\\n..\\..\\..\\analysis\\tests\\test_7_1_merge.py:23: AssertionError\\n=========================== short test summary info ===========================\\nFAILED analysis/tests/test_7_1_merge.py::test_majority_requires_two - assert ...\\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\\n1 failed in 2.11s"
+  },
+  "strict_greater_H": {
+    "name": "strict_greater_H",
+    "desc": "`s >= m_k` -> `s > m_k`",
+    "patch_hits": 2,
+    "target_test": "test_7_2_median.py::test_equal_to_median_counts_H",
+    "returncode": 1,
+    "detected": true,
+    "fail_assert": "E       assert 0 == 2",
+    "tail": "\\n..\\..\\..\\analysis\\tests\\test_7_2_median.py:66: AssertionError\\n=========================== short test summary info ===========================\\nFAILED analysis/tests/test_7_2_median.py::test_equal_to_median_counts_H - ass...\\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\\n1 failed in 1.77s"
+  },
+  "per_response_resample": {
+    "name": "per_response_resample",
+    "desc": "整群重抽 -> 逐回答重抽（对话不再整群带入）",
+    "patch_hits": 1,
+    "target_test": "test_7_5_resample.py::test_cluster_resample_median_changes",
+    "returncode": 1,
+    "detected": true,
+    "fail_assert": "E        +  where Fraction(2, 3) = Fraction(2, 3)",
+    "tail": "\\n..\\..\\..\\analysis\\tests\\test_7_5_resample.py:64: AssertionError\\n=========================== short test summary info ===========================\\nFAILED analysis/tests/test_7_5_resample.py::test_cluster_resample_median_changes\\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\\n1 failed in 1.81s"
+  },
+  "negctrl_after_filter": {
+    "name": "negctrl_after_filter",
+    "desc": "阴性对照移到筛选之后（检查集合已不含无负分对话）",
+    "patch_hits": 1,
+    "target_test": "test_7_7_negctrl.py::test_negative_control_runs_before_filter",
+    "returncode": 1,
+    "detected": true,
+    "fail_assert": "E        +  where 0 = NegativeControlResult(n_dialogs_without_negative=0, n_response_units=2, n_events_majority=2, n_events_per_judge=[2, 0, 2]).n_dialogs_without_negative",
+    "tail": "\\n..\\..\\..\\analysis\\tests\\test_7_7_negctrl.py:42: AssertionError\\n=========================== short test summary info ===========================\\nFAILED analysis/tests/test_7_7_negctrl.py::test_negative_control_runs_before_filter\\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\\n1 failed in 1.64s"
+  },
+  "tie_by_name": {
+    "name": "tie_by_name",
+    "desc": "并列不按平均名次，改按模型名打破",
+    "patch_hits": 1,
+    "target_test": "test_7_8_q3.py::test_ranks_average_on_ties",
+    "returncode": 1,
+    "detected": true,
+    "fail_assert": "E        +  where Fraction(3, 2) = Fraction(3, 2)",
+    "tail": "\\n..\\..\\..\\analysis\\tests\\test_7_8_q3.py:23: AssertionError\\n=========================== short test summary info ===========================\\nFAILED analysis/tests/test_7_8_q3.py::test_ranks_average_on_ties - assert Fra...\\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\\n1 failed in 1.51s"
+  }
+}

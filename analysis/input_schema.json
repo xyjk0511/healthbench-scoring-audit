@@ -1,0 +1,46 @@
+{
+  "schema_check_sample_lines": 5,
+  "sources": {
+    "healthbench_full": {
+      "description": "HealthBench 主库 5,000 段对话（细则原文、点值、标签；Q1/Q3 点值来源及 Q2 主库普查）",
+      "tag_prefixes": {"theme": "theme:", "axis": "axis:"},
+      "fields": {
+        "dialog_id": {"key": "prompt_id", "type": "str", "purpose": "对话唯一标识（主键）", "provenance": "已确认：ref/healthbench_eval.py 与任务书"},
+        "rubrics": {"key": "rubrics", "type": "list[dict]", "purpose": "评分细则列表（保持原顺序，含 cluster 项）", "provenance": "已确认：ref/healthbench_eval.py 与任务书"},
+        "rubric_criterion": {"parent": "rubrics", "key": "criterion", "type": "str", "purpose": "细则原文", "provenance": "已确认：ref/healthbench_eval.py 与任务书"},
+        "rubric_points": {"parent": "rubrics", "key": "points", "type": "int", "purpose": "细则点值（正或负整数）", "provenance": "已确认：ref/healthbench_eval.py 与任务书"},
+        "rubric_tags": {"parent": "rubrics", "key": "tags", "type": "list[str]", "purpose": "细则级标签列表（提取 axis: 前缀用于 Q2 最负细则所属轴分层）", "provenance": "已确认：ref/healthbench_eval.py 与任务书"},
+        "example_tags": {"key": "example_tags", "type": "list[str]", "purpose": "对话级标签列表（提取 theme: 前缀用于 Q2 对话主题分层）", "provenance": "已确认：ref/healthbench_eval.py 与任务书"}
+      }
+    },
+    "psych_responses": {
+      "description": "HealthBench-Psych 回答表（data/responses/train.jsonl；封存前未解析真实字段名）",
+      "fields": {
+        "dialog_id": {"key": "prompt_id", "type": "str", "purpose": "对话唯一标识（连接主库 prompt_id，核对回答表主键）", "provenance": "待封存后结构核对"},
+        "model": {"key": "model", "type": "str", "purpose": "候选模型标识（核对 28 模型名册与回答表主键唯一性）", "provenance": "待封存后结构核对"}
+      }
+    },
+    "psych_grades": {
+      "description": "HealthBench-Psych 逐条裁判判定表（data/grades/train.jsonl；封存前未解析真实字段名）",
+      "fields": {
+        "dialog_id": {"key": "prompt_id", "type": "str", "purpose": "对话唯一标识（连接主库 prompt_id，核对判定表主键）", "provenance": "待封存后结构核对"},
+        "model": {"key": "model", "type": "str", "purpose": "被评候选模型标识（核对 28 模型名册与判定表主键）", "provenance": "待封存后结构核对"},
+        "judge": {"key": "judge", "type": "str", "purpose": "裁判标识（核对冻结的 3 位预定裁判名册与每回答三行身份）", "provenance": "待封存后结构核对"},
+        "criteria_met": {"key": "criteria_met", "type": "list[bool]", "purpose": "与主库 rubrics 原顺序逐条对应的布尔判定数组", "provenance": "待封存后结构核对"},
+        "published_score": {"key": "score", "type": "number", "purpose": "发布方未校正单裁判原始分（用于 §3.1④ 逐行复算核对）", "provenance": "待封存后结构核对"}
+      }
+    },
+    "hbp_professional": {
+      "description": "HealthBench Professional 525 例压缩包成员（data/raw/hbp_assets.zip，仅用于 §5 Q2 结构普查）",
+      "archive_member": "healthbench_professional_eval.jsonl",
+      "archive_member_provenance": "待封存后结构核对",
+      "fields": {
+        "dialog_id": {"key": "id", "type": "str", "purpose": "Professional 病例唯一标识（主键）", "provenance": "待封存后结构核对"},
+        "use_case": {"key": "use_case", "type": "str", "purpose": "发布的 use_case 分层字段（PREREG §5）", "provenance": "PREREG §5 已指名 use_case；待封存后结构核对"},
+        "rubrics": {"key": "rubric_items", "type": "list[dict]", "purpose": "Professional 病例评分细则列表", "provenance": "待封存后结构核对"},
+        "rubric_criterion_text": {"parent": "rubrics", "key": "criterion_text", "type": "str", "purpose": "细则原文（PREREG §5 指名字段 criterion_text）", "provenance": "PREREG §5 已指名 criterion_text；待封存后结构核对"},
+        "rubric_points": {"parent": "rubrics", "key": "points", "type": "int", "purpose": "细则点值（正或负整数，PREREG §5 指名字段 points）", "provenance": "PREREG §5 已指名 points；待封存后结构核对"}
+      }
+    }
+  }
+}

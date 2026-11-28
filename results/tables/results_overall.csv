@@ -1,0 +1,2 @@
+synthetic,status,n_responses,n_N,n_NH,n_H,theta,theta0,mech_lower,n_tied_at_median,n_contrib_dialogs,p_NH,p_H_given_notN,resample_n_valid,resample_n_invalid,interval_L,interval_U,decision_step,decision_label
+false,ok,15960,8389,2975,7991,0.35463106448921206,0.5006393083674737,0.08058171414948147,20,525,0.18640350877192982,0.6625280676264694,2000,0,0.3367888024515253,0.37381035172407523,5,语料内重抽稳定区间整体高于 20%

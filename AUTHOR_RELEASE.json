@@ -1,0 +1,23 @@
+{
+ "sha256": {
+  "PREREG.md": "c5db6a31f49a8e7729013008e39a756184b12ddc0b181cc8b3aa4674a65a9cf5",
+  "analysis": "0834d9d2e5a7a7dfa755f855b06818611a668e1411b2e22e1af58e4cace2e9d4",
+  "INPUT_MANIFEST.sha256": "0e56b690a84873b828703fb1ffc333bf55104929ab1797f111e25a51eec61f63"
+ },
+ "project_id": "p10c-healthbench",
+ "released_at": "2026-11-27T16:46:41-08:00",
+ "signed_by": "主线程（Claude）按作者 2026-11-24 授权代签；非作者本人操作。作者可撤回。",
+ "approved": "封存修订 A 后的第二次正式运行 analysis/cli.py --real（项目目录）；作者 2026-11-27 16:27 PST 选 A",
+ "acceptance_record": {
+  "path": "work/run-20261127b/acceptance_rerun.json",
+  "sha256": "a27f4813892ca59cd62676d97bae142b689c78f6cff9dd48e7d5d3c7eb1a5d95"
+ },
+ "run_deviations": {
+  "path": "RUN_DEVIATIONS_20261127.md",
+  "sha256": "f40f203963833ef3a4447a99c375b03b9408782f3557456b90a87058a88ce735"
+ },
+ "previous_release": {
+  "path": "work/run-20261127/AUTHOR_RELEASE_v1_first_run.json",
+  "sha256": "d53ab86f6db046799ec63657c2e353a1598ae4d59195ab373c8f3cb4cde1561d"
+ }
+}

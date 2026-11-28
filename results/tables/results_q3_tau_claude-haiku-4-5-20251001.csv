@@ -1,0 +1,2 @@
+basis,n_pairs,concordant,discordant,ties_a_only,ties_b_only,ties_both,tau,all_tied_a,all_tied_b
+claude-haiku-4-5-20251001,378,322,56,0,0,0,0.7037037037037037,false,false
